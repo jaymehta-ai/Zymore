@@ -7,8 +7,7 @@ import SiteHeader from "@/components/site-header";
 import {
   formatPublishedDate,
   getArticleHeadings,
-  getAllPosts,
-  getPostBySlug,
+  getPublicPosts,
   getRelatedPosts,
 } from "@/lib/posts";
 
@@ -29,7 +28,8 @@ const COVER_ASPECT_RATIOS = {
 
 export async function generateMetadata({ params }: BlogDetailProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug, { fallbackToLocal: true });
+  const posts = await getPublicPosts();
+  const post = posts.find((candidate) => candidate.slug === slug);
   if (!post) {
     return { title: "Post Not Found" };
   }
@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
 
 export default async function BlogDetailPage({ params }: BlogDetailProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug, { fallbackToLocal: true });
+  const allPosts = await getPublicPosts();
+  const post = allPosts.find((candidate) => candidate.slug === slug);
 
   if (!post) {
     notFound();
   }
 
-  const allPosts = await getAllPosts({ fallbackToLocal: true });
   const relatedPosts = getRelatedPosts(post, allPosts);
   const articleHeadings = getArticleHeadings(post);
 

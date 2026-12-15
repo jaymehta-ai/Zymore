@@ -1,11 +1,11 @@
 import FeaturedArticles from "@/components/featured-articles";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import { getAllPosts } from "@/lib/posts";
+import { getPublicPosts } from "@/lib/posts";
 import Link from "next/link";
 
 export default async function HomePage() {
-  const posts = await getAllPosts({ fallbackToLocal: true });
+  const posts = await getPublicPosts();
   const articles = posts.slice(0, 8).map(({ slug, title, excerpt, published, category, coverImage, coverAlt }) => ({
     slug, title, excerpt, published, category, coverImage, coverAlt,
   }));
