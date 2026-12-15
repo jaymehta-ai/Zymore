@@ -172,6 +172,15 @@ export async function getAllPosts(options: { fallbackToLocal?: boolean } = {}): 
   });
 }
 
+export async function getPublicPosts(): Promise<BlogPost[]> {
+  try {
+    return await getAllPosts({ fallbackToLocal: true });
+  } catch (error) {
+    console.error("Unable to load published posts; using bundled seed posts.", error);
+    return normalizeRelatedLinks(normalizePosts(bundledSeedPosts));
+  }
+}
+
 export async function getPostBySlug(
   slug: string,
   options: { fallbackToLocal?: boolean } = {},

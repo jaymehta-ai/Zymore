@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { blogCategories } from "@/lib/blog-categories";
-import { getAllPosts } from "@/lib/posts";
+import { getPublicPosts } from "@/lib/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://zymore.tech";
-  const posts = await getAllPosts({ fallbackToLocal: true });
+  const posts = await getPublicPosts();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

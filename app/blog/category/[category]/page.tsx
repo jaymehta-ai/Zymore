@@ -4,7 +4,7 @@ import BlogExplorer from "@/components/blog-explorer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { blogCategories, getCategoryBySlug } from "@/lib/blog-categories";
-import { getAllPosts } from "@/lib/posts";
+import { getPublicPosts } from "@/lib/posts";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -40,7 +40,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const posts = await getAllPosts({ fallbackToLocal: true });
+  const posts = await getPublicPosts();
   const explorerPosts = posts.map(({ slug, title, excerpt, published, team, category, topics, coverImage, coverAlt }) => ({
     slug, title, excerpt, published, team, category, topics, coverImage, coverAlt,
   }));
