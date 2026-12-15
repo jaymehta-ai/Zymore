@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { list, put } from "@vercel/blob";
+import { get, list, put } from "@vercel/blob";
 
 export type ContentBlock =
   | {
@@ -119,15 +119,31 @@ export function formatPublishedDate(input: string): string {
   }).format(date);
 }
 
-export async function getAllPosts(): Promise<BlogPost[]> {
+export async function getAllPosts(options: { fallbackToLocal?: boolean } = {}): Promise<BlogPost[]> {
   let parsed: unknown;
   if (hasBlobConnection()) {
-    const { blobs } = await list({ prefix: postsBlobPath, limit: 1 });
-    if (blobs[0]) {
-      const response = await fetch(blobs[0].url, { cache: "no-store" });
-      if (!response.ok) throw new Error("Unable to load blog content from Vercel Blob.");
-      parsed = await response.json();
-    } else {
+    try {
+      const { blobs } = await list({ prefix: postsBlobPath, limit: 1 });
+      if (blobs[0]) {
+        // Use the Blob SDK so private stores are read with the configured token/OIDC
+        // credentials instead of fetching the URL anonymously.
+        const access = new URL(blobs[0].url).hostname.includes(".private.blob.")
+          ? "private"
+          : "public";
+        const result = await get(blobs[0].url, { access });
+        if (!result || result.statusCode !== 200) {
+          throw new Error("The blog content blob could not be read.");
+        }
+        parsed = await new Response(result.stream).json() as unknown;
+      } else {
+        parsed = JSON.parse(await fs.readFile(postsFilePath, "utf8")) as unknown;
+      }
+    } catch (error) {
+      if (!options.fallbackToLocal) {
+        throw new Error("Unable to load blog content from Vercel Blob.", { cause: error });
+      }
+
+      console.error("Unable to load blog content from Vercel Blob; using the local content backup.", error);
       parsed = JSON.parse(await fs.readFile(postsFilePath, "utf8")) as unknown;
     }
   } else {
@@ -142,8 +158,11 @@ export async function getAllPosts(): Promise<BlogPost[]> {
   });
 }
 
-export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
-  const posts = await getAllPosts();
+export async function getPostBySlug(
+  slug: string,
+  options: { fallbackToLocal?: boolean } = {},
+): Promise<BlogPost | undefined> {
+  const posts = await getAllPosts(options);
   return posts.find((post) => post.slug === slug);
 }
 

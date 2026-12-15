@@ -40,7 +40,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const posts = await getAllPosts();
+  const posts = await getAllPosts({ fallbackToLocal: true });
   const explorerPosts = posts.map(({ slug, title, excerpt, published, team, category, topics, coverImage, coverAlt }) => ({
     slug, title, excerpt, published, team, category, topics, coverImage, coverAlt,
   }));

@@ -5,7 +5,7 @@ import { getAllPosts } from "@/lib/posts";
 import Link from "next/link";
 
 export default async function HomePage() {
-  const posts = await getAllPosts();
+  const posts = await getAllPosts({ fallbackToLocal: true });
   const articles = posts.slice(0, 8).map(({ slug, title, excerpt, published, category, coverImage, coverAlt }) => ({
     slug, title, excerpt, published, category, coverImage, coverAlt,
   }));
