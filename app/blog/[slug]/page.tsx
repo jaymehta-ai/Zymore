@@ -29,7 +29,7 @@ const COVER_ASPECT_RATIOS = {
 
 export async function generateMetadata({ params }: BlogDetailProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug, { fallbackToLocal: true });
   if (!post) {
     return { title: "Post Not Found" };
   }
@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
 
 export default async function BlogDetailPage({ params }: BlogDetailProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug, { fallbackToLocal: true });
 
   if (!post) {
     notFound();
   }
 
-  const allPosts = await getAllPosts();
+  const allPosts = await getAllPosts({ fallbackToLocal: true });
   const relatedPosts = getRelatedPosts(post, allPosts);
   const articleHeadings = getArticleHeadings(post);
 

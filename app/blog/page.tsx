@@ -7,7 +7,7 @@ import { getAllPosts } from "@/lib/posts";
 export const dynamic = "force-dynamic";
 
 export default async function BlogPage() {
-  const posts = await getAllPosts();
+  const posts = await getAllPosts({ fallbackToLocal: true });
   const explorerPosts = posts.map(({ slug, title, excerpt, published, team, category, topics, coverImage, coverAlt }) => ({
     slug, title, excerpt, published, team, category, topics, coverImage, coverAlt,
   }));

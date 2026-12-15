@@ -4,7 +4,7 @@ import { getAllPosts } from "@/lib/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://zymore.tech";
-  const posts = await getAllPosts();
+  const posts = await getAllPosts({ fallbackToLocal: true });
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
