@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { get, list, put } from "@vercel/blob";
+import bundledSeedPosts from "@/data/posts.json";
 
 export type ContentBlock =
   | {
@@ -48,6 +49,19 @@ export type ArticleHeading = {
 
 const postsFilePath = path.join(process.cwd(), "data", "posts.json");
 const postsBlobPath = "content/posts.json";
+
+async function readLocalPosts(): Promise<unknown> {
+  try {
+    return JSON.parse(await fs.readFile(postsFilePath, "utf8")) as unknown;
+  } catch (error) {
+    if (process.env.NODE_ENV !== "production") throw error;
+
+    // Keep the seed content in the server bundle as a final fallback when the
+    // deployment filesystem does not include the source JSON file.
+    console.error("Unable to read the local blog content file; using bundled seed posts.", error);
+    return bundledSeedPosts as unknown;
+  }
+}
 
 function hasBlobConnection(): boolean {
   return Boolean(
@@ -136,7 +150,7 @@ export async function getAllPosts(options: { fallbackToLocal?: boolean } = {}): 
         }
         parsed = await new Response(result.stream).json() as unknown;
       } else {
-        parsed = JSON.parse(await fs.readFile(postsFilePath, "utf8")) as unknown;
+        parsed = await readLocalPosts();
       }
     } catch (error) {
       if (!options.fallbackToLocal) {
@@ -144,10 +158,10 @@ export async function getAllPosts(options: { fallbackToLocal?: boolean } = {}): 
       }
 
       console.error("Unable to load blog content from Vercel Blob; using the local content backup.", error);
-      parsed = JSON.parse(await fs.readFile(postsFilePath, "utf8")) as unknown;
+      parsed = await readLocalPosts();
     }
   } else {
-    parsed = JSON.parse(await fs.readFile(postsFilePath, "utf8")) as unknown;
+    parsed = await readLocalPosts();
   }
   const posts = normalizeRelatedLinks(normalizePosts(parsed));
 
