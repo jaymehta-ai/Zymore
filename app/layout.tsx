@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     "Zymore Labs",
     "Jay Mehta",
     "Jay Abhay Mehta",
+    "Google Buildathon Winner Jay Mehta",
+    "Zymor Health",
+    "Zymore Health",
     "AI SaaS",
     "AI SaaS engineering",
     "business workflow automation",
@@ -43,7 +46,6 @@ export const metadata: Metadata = {
     "Veil",
     "BoundaryWard",
     "ZYMORE ZT-1",
-    "Zymor Health",
   ],
   authors: [
     { name: "Jay Abhay Mehta", url: `${ZYMORE_SITE_URL}/founder` },
