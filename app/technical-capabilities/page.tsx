@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { ORGANIZATION_ID, ZYMORE_SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata = {
-  title: "Technical Capabilities",
-  description: "Full-stack AI SaaS engineering, business workflow automation, LLM orchestration, and deployment infrastructure at Zymore.",
+export const metadata: Metadata = {
+  title: "Technical Capabilities — AI SaaS & Business Automation",
+  description:
+    "Full-stack AI SaaS engineering, business workflow automation, LLM orchestration, and deployment infrastructure built at Zymore by Jay Mehta.",
+  alternates: { canonical: "/technical-capabilities" },
 };
 
 const capabilityGroups = [
@@ -48,6 +53,36 @@ const capabilityGroups = [
 export default function TechnicalCapabilitiesPage() {
   return (
     <div className="site-shell">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              name: "Zymore AI SaaS & Business Automation Engineering",
+              provider: { "@id": ORGANIZATION_ID },
+              serviceType: "Custom AI SaaS Development & Business Workflow Automation",
+              url: `${ZYMORE_SITE_URL}/technical-capabilities`,
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Technical Capabilities",
+                itemListElement: capabilityGroups.map((group) => ({
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: group.title,
+                    description: group.description,
+                  },
+                })),
+              },
+            },
+            buildBreadcrumbSchema([
+              { name: "Zymore", url: ZYMORE_SITE_URL },
+              { name: "Technical Capabilities", url: `${ZYMORE_SITE_URL}/technical-capabilities` },
+            ]),
+          ],
+        }}
+      />
       <SiteHeader active="capabilities" />
       <main className="editorial-page capabilities-page">
         <header className="editorial-page-heading reveal">

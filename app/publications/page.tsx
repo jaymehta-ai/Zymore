@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { FOUNDER_ID, ORGANIZATION_ID, ZYMORE_SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata = {
-  title: "Publications",
-  description: "Papers and publications from Zymore Research.",
+export const metadata: Metadata = {
+  title: "Publications — Jay Mehta & Zymore Research",
+  description:
+    "Published AI research by Jay Mehta (Jay Abhay Mehta, ORCID 0009-0008-0375-0268) and Zymore Research, including Zenodo DOI 10.5281/zenodo.24000466.",
+  alternates: { canonical: "/publications" },
 };
 
 const publications = [
@@ -19,6 +24,27 @@ const publications = [
 export default function PublicationsPage() {
   return (
     <div className="site-shell">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            ...publications.map((publication) => ({
+              "@type": "ScholarlyArticle",
+              headline: publication.title,
+              author: { "@id": FOUNDER_ID },
+              publisher: { "@id": ORGANIZATION_ID },
+              identifier: `https://doi.org/${publication.doi}`,
+              sameAs: `https://doi.org/${publication.doi}`,
+              url: `https://doi.org/${publication.doi}`,
+              keywords: publication.topics.join(", "),
+            })),
+            buildBreadcrumbSchema([
+              { name: "Zymore", url: ZYMORE_SITE_URL },
+              { name: "Publications", url: `${ZYMORE_SITE_URL}/publications` },
+            ]),
+          ],
+        }}
+      />
       <SiteHeader active="publications" />
       <main className="editorial-page">
         <header className="editorial-page-heading reveal">

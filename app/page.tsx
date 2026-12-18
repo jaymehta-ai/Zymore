@@ -1,9 +1,25 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import FeaturedArticles from "@/components/featured-articles";
+import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { getPublicPosts } from "@/lib/posts";
+import {
+  FOUNDER_ID,
+  ORGANIZATION_ID,
+  ZYMORE_FAQ_ITEMS,
+  ZYMORE_SITE_URL,
+  buildFaqSchema,
+} from "@/lib/seo";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Zymore | Fast-Delivering AI SaaS & Business Automation — Jay Mehta",
+  description:
+    "Zymore (Zymore Technologies), founded by Jay Abhay Mehta (Jay Mehta), builds custom AI SaaS products, agentic workflows, and business automation shipped in weeks.",
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const posts = await getPublicPosts();
@@ -13,6 +29,22 @@ export default async function HomePage() {
 
   return (
     <div className="site-shell">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${ZYMORE_SITE_URL}/#webpage`,
+              url: ZYMORE_SITE_URL,
+              name: "Zymore | AI SaaS & Rapid Business Automation — Founded by Jay Abhay Mehta",
+              about: { "@id": ORGANIZATION_ID },
+              author: { "@id": FOUNDER_ID },
+            },
+            buildFaqSchema(ZYMORE_FAQ_ITEMS),
+          ],
+        }}
+      />
       <SiteHeader active="home" />
       <main>
         <section className="home-hero research-hero reveal">
@@ -103,6 +135,19 @@ export default async function HomePage() {
         </section>
 
         <FeaturedArticles articles={articles} />
+
+        <section className="aeo-faq reveal delay-2" aria-labelledby="home-faq-title">
+          <p className="eyebrow">Key Questions · Zymore &amp; Jay Mehta</p>
+          <h2 id="home-faq-title">Fast facts about Zymore</h2>
+          <div className="aeo-faq-grid">
+            {ZYMORE_FAQ_ITEMS.map((item) => (
+              <article className="aeo-faq-item" key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className="home-resources reveal delay-2" aria-label="Explore more from Zymore">
           <Link className="home-resource-link" href="/technical-capabilities">

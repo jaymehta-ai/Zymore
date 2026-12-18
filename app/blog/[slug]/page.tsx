@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ArticleRichText from "@/components/article-rich-text";
+import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import {
@@ -10,6 +11,12 @@ import {
   getPublicPosts,
   getRelatedPosts,
 } from "@/lib/posts";
+import {
+  FOUNDER_ID,
+  ORGANIZATION_ID,
+  ZYMORE_SITE_URL,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 type BlogDetailProps = {
   params: Promise<{ slug: string }>;
@@ -37,6 +44,23 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
   return {
     title: post.title,
     description: post.excerpt,
+    authors: [{ name: "Jay Abhay Mehta", url: `${ZYMORE_SITE_URL}/founder` }, { name: "Jay Mehta", url: `${ZYMORE_SITE_URL}/founder` }],
+    keywords: post.topics,
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      url: `${ZYMORE_SITE_URL}/blog/${post.slug}`,
+      publishedTime: post.published,
+      authors: ["Jay Abhay Mehta", "Jay Mehta"],
+      ...(post.coverImage ? { images: [{ url: post.coverImage, alt: post.coverAlt || post.title }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      ...(post.coverImage ? { images: [post.coverImage] } : {}),
+    },
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
@@ -54,9 +78,37 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
 
   const relatedPosts = getRelatedPosts(post, allPosts);
   const articleHeadings = getArticleHeadings(post);
+  const articleUrl = `${ZYMORE_SITE_URL}/blog/${post.slug}`;
+  const coverUrl = post.coverImage?.startsWith("http")
+    ? post.coverImage
+    : `${ZYMORE_SITE_URL}${post.coverImage || "/og-zymore.png"}`;
 
   return (
     <div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "TechArticle",
+              headline: post.title,
+              description: post.excerpt,
+              datePublished: post.published,
+              url: articleUrl,
+              mainEntityOfPage: articleUrl,
+              image: coverUrl,
+              keywords: post.topics?.join(", "),
+              author: { "@id": FOUNDER_ID },
+              publisher: { "@id": ORGANIZATION_ID },
+            },
+            buildBreadcrumbSchema([
+              { name: "Zymore", url: ZYMORE_SITE_URL },
+              { name: "Articles", url: `${ZYMORE_SITE_URL}/blog` },
+              { name: post.title, url: articleUrl },
+            ]),
+          ],
+        }}
+      />
       <div className="site-shell">
         <SiteHeader active="blog" />
         <main>

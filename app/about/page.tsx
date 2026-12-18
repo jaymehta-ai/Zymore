@@ -1,16 +1,39 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { FOUNDER_ID, ORGANIZATION_ID, ZYMORE_SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata = {
-  title: "About Us",
-  description: "Learn how Zymore builds and ships AI-based SaaS and business automation in weeks, led by founder Jay Mehta.",
+export const metadata: Metadata = {
+  title: "About Zymore & Zymore Labs",
+  description:
+    "Learn how Zymore builds and ships AI-based SaaS and business automation in weeks, founded by Jay Abhay Mehta (Jay Mehta) alongside Zymore Labs open source.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <div className="site-shell">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "AboutPage",
+              url: `${ZYMORE_SITE_URL}/about`,
+              name: "About Zymore & Zymore Labs",
+              mainEntity: { "@id": ORGANIZATION_ID },
+              author: { "@id": FOUNDER_ID },
+            },
+            buildBreadcrumbSchema([
+              { name: "Zymore", url: ZYMORE_SITE_URL },
+              { name: "About", url: `${ZYMORE_SITE_URL}/about` },
+            ]),
+          ],
+        }}
+      />
       <SiteHeader active="about" />
       <main className="about-page">
         <section className="about-hero reveal">
