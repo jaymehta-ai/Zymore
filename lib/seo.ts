@@ -17,7 +17,7 @@ export const FOUNDER_FAQ_ITEMS = [
   {
     question: "Who is Jay Mehta (Jay Abhay Mehta)?",
     answer:
-      "Jay Abhay Mehta—also known professionally as Jay Mehta (GitHub: @jaymehta-ai, ORCID: 0009-0008-0375-0268)—is a Google Buildathon Winner and the founder and principal engineer of Zymore (Zymore Technologies), Zymore Labs, and Zymor Health (Zymore Health). A 2025 Bachelor of Computer Applications graduate, he architects fast-delivering AI SaaS systems, end-to-end business automation pipelines, and open-source AI safety and desktop tooling.",
+      "Jay Abhay Mehta—also known professionally as Jay Mehta (GitHub: @jaymehta-ai, ORCID: 0009-0008-0375-0268)—is a Google Buildathon participant and the founder and principal engineer of Zymore (Zymore Technologies), Zymore Labs, and Zymor Health (Zymore Health). A 2025 Bachelor of Computer Applications graduate, he architects fast-delivering AI SaaS systems, end-to-end business automation pipelines, and open-source AI safety and desktop tooling.",
   },
   {
     question: "What is Zymore (Zymore Technologies)?",
@@ -45,7 +45,7 @@ export const ZYMORE_FAQ_ITEMS = [
   {
     question: "Who founded and leads engineering at Zymore?",
     answer:
-      "Zymore is founded and led directly by Google Buildathon Winner Jay Abhay Mehta (Jay Mehta), Founder & Principal Engineer of Zymore, Zymore Labs, and Zymor Health, working hands-on with a compact engineering team so technical architecture stays closely coupled to client outcomes.",
+      "Zymore is founded and led directly by Jay Abhay Mehta (Jay Mehta), Founder & Principal Engineer of Zymore, Zymore Labs, and Zymor Health and a Google Buildathon participant, working hands-on with a compact engineering team so technical architecture stays closely coupled to client outcomes.",
   },
   {
     question: "How fast does Zymore ship production AI automation?",
@@ -123,9 +123,8 @@ export function buildFounderPersonSchema() {
     image: `${ZYMORE_SITE_URL}/og-zymore.png`,
     email: SUPPORT_EMAIL,
     jobTitle: "Founder & Principal Engineer",
-    award: ["Google Buildathon Winner"],
     description:
-      "Google Buildathon Winner and Founder & Principal Engineer of Zymore, Zymore Labs, and Zymor Health (Zymore Health). Builder of fast-delivering AI SaaS automation systems and open-source tools including Veil, BoundaryWard, ZYMORE ZT-1, and Zymor Health. Author of published Zenodo AI cognition research.",
+      "Founder & Principal Engineer of Zymore, Zymore Labs, and Zymor Health (Zymore Health), and Google Buildathon participant. Builder of fast-delivering AI SaaS automation systems and open-source tools including Veil, BoundaryWard, ZYMORE ZT-1, and Zymor Health. Author of published Zenodo AI cognition research.",
     worksFor: { "@id": ORGANIZATION_ID },
     founderOf: [
       { "@id": ORGANIZATION_ID },

@@ -20,17 +20,17 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Jay Mehta (Jay Abhay Mehta) — Founder of Zymore & Google Buildathon Winner",
+  title: "Jay Mehta (Jay Abhay Mehta) — Founder of Zymore & Zymor Health",
   description:
-    "Official profile of Jay Mehta (Jay Abhay Mehta), Google Buildathon Winner and founder of Zymore, Zymore Labs, and Zymor Health. Fast-delivering AI SaaS, open-source AI systems, and published AI research.",
+    "Official profile of Jay Mehta (Jay Abhay Mehta), founder and principal engineer of Zymore, Zymore Labs, and Zymor Health, and Google Buildathon participant. Fast-delivering AI SaaS, open-source AI systems, and published AI research.",
   alternates: {
     canonical: "/founder",
   },
   openGraph: {
     type: "profile",
-    title: "Jay Mehta (Jay Abhay Mehta) — Founder of Zymore & Google Buildathon Winner",
+    title: "Jay Mehta (Jay Abhay Mehta) — Founder of Zymore & Zymor Health",
     description:
-      "Official profile of Google Buildathon Winner Jay Abhay Mehta (Jay Mehta), founder of Zymore, Zymore Labs, and Zymor Health.",
+      "Official profile of Jay Abhay Mehta (Jay Mehta), founder of Zymore, Zymore Labs, and Zymor Health, and Google Buildathon participant.",
     url: FOUNDER_URL,
     firstName: "Jay",
     lastName: "Mehta",
@@ -71,11 +71,12 @@ export default function FounderPage() {
       <SiteHeader active="about" />
       <main className="about-page founder-page">
         <section className="about-hero reveal">
-          <p className="eyebrow">Founder &amp; Principal Engineer · Zymore · Zymore Health · Google Buildathon Winner</p>
+          <p className="eyebrow">Founder &amp; Principal Engineer · Zymore · Zymor Health · Google Buildathon Participant</p>
           <h1>Jay Abhay Mehta <span className="founder-alias">(Jay Mehta)</span></h1>
           <p className="lead">
-            Google Buildathon Winner and founder of Zymore, Zymore Labs, and Zymor Health—architecting fast-delivering
-            AI SaaS platforms, end-to-end business automation, and open-source AI tooling from first principles.
+            Founder of Zymore, Zymore Labs, and Zymor Health, and a Google Buildathon participant—architecting
+            fast-delivering AI SaaS platforms, end-to-end business automation, and open-source AI tooling from first
+            principles.
           </p>
           <div className="founder-links-row" aria-label="Verified founder profiles">
             <a href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer">GitHub @jaymehta-ai ↗</a>

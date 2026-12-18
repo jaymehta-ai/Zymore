@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "Zymore Labs",
     "Jay Mehta",
     "Jay Abhay Mehta",
-    "Google Buildathon Winner Jay Mehta",
+    "Google Buildathon Jay Mehta",
     "Zymor Health",
     "Zymore Health",
     "AI SaaS",
@@ -87,6 +87,9 @@ export const metadata: Metadata = {
       "Founded by Jay Abhay Mehta (Jay Mehta), Zymore builds custom AI SaaS and production business automation in weeks.",
     images: ["/og-zymore.png"],
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   alternates: {
     canonical: "/",
   },

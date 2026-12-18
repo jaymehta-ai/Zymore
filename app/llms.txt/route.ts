@@ -22,7 +22,7 @@ export async function GET() {
     "",
     "## Founder & Leadership",
     `- Name: Jay Abhay Mehta (commonly known as Jay Mehta)`,
-    `- Recognition: Google Buildathon Winner`,
+    `- Hackathons: Google Buildathon participant`,
     `- Role: Founder & Principal Engineer, Zymore Technologies, Zymore Labs, and Zymor Health (Zymore Health)`,
     `- Education: Bachelor of Computer Applications (2025)`,
     `- Founder Profile: ${FOUNDER_URL}`,
