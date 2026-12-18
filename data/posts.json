@@ -8,7 +8,12 @@
     "team": "Zymore Labs",
     "author": "By Jay Abhay Mehta | Founder & Principal Engineer, Zymore",
     "category": "open-source",
-    "topics": ["Veil", "Open Source", "Windows AI", "Voice & Vision"],
+    "topics": [
+      "Veil",
+      "Open Source",
+      "Windows AI",
+      "Voice & Vision"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Desktop automation and acoustic intelligence architecture",
     "relatedSlugs": [
@@ -38,7 +43,7 @@
       {
         "id": "v4",
         "type": "paragraph",
-        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, Continuous Conversation Mode with a 5-minute idle countdown, and a 37-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.1.1.exe via https://github.com/jaymehta-ai/zymore-veil.",
+        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, Continuous Conversation Mode with a 5-minute idle countdown, and a 40-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.2.0.exe via https://github.com/jaymehta-ai/zymore-veil.",
         "fontSize": 20
       }
     ]
@@ -52,7 +57,12 @@
     "team": "Zymore Labs",
     "author": "By Jay Abhay Mehta | Founder & Principal Engineer, Zymore",
     "category": "open-source",
-    "topics": ["ZYMORE ZT-1", "Open Source", "PyTorch", "Small Language Models"],
+    "topics": [
+      "ZYMORE ZT-1",
+      "Open Source",
+      "PyTorch",
+      "Small Language Models"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Compact transformer computation architecture",
     "relatedSlugs": [
@@ -95,7 +105,11 @@
     "team": "AI SaaS Engineering",
     "author": "By Jay Abhay Mehta | Founder & Principal Engineer, Zymore",
     "category": "ai-safety",
-    "topics": ["AI SaaS", "Workflow automation", "Rapid delivery"],
+    "topics": [
+      "AI SaaS",
+      "Workflow automation",
+      "Rapid delivery"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Engineered circuit architecture",
     "relatedSlugs": [
@@ -133,7 +147,11 @@
     "published": "2026-10-23",
     "team": "AI Safety",
     "category": "ai-safety",
-    "topics": ["AI safety", "Governance", "Reliability"],
+    "topics": [
+      "AI safety",
+      "Governance",
+      "Reliability"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Security lock and digital network",
     "relatedSlugs": [
@@ -177,7 +195,11 @@
     "published": "2026-10-12",
     "team": "Security Engineering",
     "category": "cybersecurity",
-    "topics": ["Cybersecurity", "Automation", "Incident response"],
+    "topics": [
+      "Cybersecurity",
+      "Automation",
+      "Incident response"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Blue server lights",
     "relatedSlugs": [
@@ -214,7 +236,11 @@
     "published": "2026-09-10",
     "team": "Applied Research",
     "category": "ai-human-body-effects",
-    "topics": ["Human factors", "AI impact", "Work design"],
+    "topics": [
+      "Human factors",
+      "AI impact",
+      "Work design"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Human silhouette with digital lines",
     "relatedSlugs": [
