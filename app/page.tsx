@@ -53,7 +53,10 @@ export default async function HomePage() {
             <a className="work-card work-card-labs" href="https://labs.zymore.tech" target="_blank" rel="noreferrer">
               <span className="work-card-top">
                 <span className="work-card-index">02 / Open Source</span>
-                <Image className="work-card-logo" src="/zymore-labs-logo.svg" alt="Zymore Labs logo" width={36} height={36} />
+                <span className="work-card-labs-brand">
+                  <Image className="work-card-lockup" src="/zymore-lockup-dark.png" alt="Zymore" width={48} height={30} />
+                  <span>Labs</span>
+                </span>
               </span>
               <span className="work-card-mark" aria-hidden="true">L</span>
               <span className="work-card-title">Zymore Labs</span>

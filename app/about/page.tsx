@@ -49,7 +49,8 @@ export default function AboutPage() {
           <div className="about-labs-meta">
             <p className="meta">Open Source &amp; R&amp;D</p>
             <div className="about-labs-badge" aria-hidden="true">
-              <Image src="/zymore-labs-logo.svg" alt="" width={40} height={40} />
+              <Image src="/zymore-lockup-dark.png" alt="" width={54} height={34} />
+              <span className="about-labs-label">Labs</span>
               <span>L</span>
             </div>
           </div>
