@@ -3,7 +3,7 @@ import { blogCategories } from "@/lib/blog-categories";
 import { getPublicPosts } from "@/lib/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = "https://zymore.tech";
+  const base = "https://www.zymore.tech";
   const posts = await getPublicPosts();
 
   const staticRoutes: MetadataRoute.Sitemap = [

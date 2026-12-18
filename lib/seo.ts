@@ -1,4 +1,4 @@
-export const ZYMORE_SITE_URL = "https://zymore.tech";
+export const ZYMORE_SITE_URL = "https://www.zymore.tech";
 export const LABS_SITE_URL = "https://labs.zymore.tech";
 export const RESEARCH_SITE_URL = "https://research.zymore.tech";
 export const FOUNDER_URL = `${ZYMORE_SITE_URL}/founder`;

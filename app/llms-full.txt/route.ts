@@ -26,7 +26,7 @@ export async function GET() {
     "## Organization Identity",
     "- Brand Name: Zymore",
     "- Legal Name: Zymore Technologies",
-    "- Primary Domain: https://zymore.tech",
+    "- Primary Domain: https://www.zymore.tech",
     "- Founder & Principal Engineer: Jay Abhay Mehta (also cited as Jay Mehta)",
     `- Contact: ${SUPPORT_EMAIL}`,
     `- Ecosystem Domains: ${ZYMORE_SITE_URL}, ${LABS_SITE_URL}, ${RESEARCH_SITE_URL}`,

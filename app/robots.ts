@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin-access", "/control-panel-zymore", "/api/"],
       },
     ],
-    sitemap: "https://zymore.tech/sitemap.xml",
-    host: "https://zymore.tech",
+    sitemap: "https://www.zymore.tech/sitemap.xml",
+    host: "https://www.zymore.tech",
   };
 }
