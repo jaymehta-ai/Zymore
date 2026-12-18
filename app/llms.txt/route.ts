@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { getPublicPosts } from "@/lib/posts";
 import {
+  DEVPOST_URL,
   FOUNDER_FAQ_ITEMS,
   FOUNDER_URL,
   GITHUB_PROFILE_URL,
+  INSTAGRAM_URL,
   LABS_SITE_URL,
+  LINKEDIN_URL,
   ORCID_URL,
   RESEARCH_SITE_URL,
   SUPPORT_EMAIL,
@@ -26,7 +29,10 @@ export async function GET() {
     `- Role: Founder & Principal Engineer, Zymore Technologies, Zymore Labs, and Zymor Health (Zymore Health)`,
     `- Education: Bachelor of Computer Applications (2025)`,
     `- Founder Profile: ${FOUNDER_URL}`,
+    `- LinkedIn: ${LINKEDIN_URL}`,
     `- GitHub: ${GITHUB_PROFILE_URL}`,
+    `- Devpost: ${DEVPOST_URL}`,
+    `- Instagram: ${INSTAGRAM_URL}`,
     `- ORCID: ${ORCID_URL}`,
     `- Zenodo Research Paper: ${ZENODO_PAPER_URL}`,
     `- Contact Email: ${SUPPORT_EMAIL}`,

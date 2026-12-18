@@ -4,11 +4,14 @@ import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import {
+  DEVPOST_URL,
   FOUNDER_FAQ_ITEMS,
   FOUNDER_ID,
   FOUNDER_URL,
   GITHUB_PROFILE_URL,
+  INSTAGRAM_URL,
   LABS_SITE_URL,
+  LINKEDIN_URL,
   ORCID_URL,
   RESEARCH_SITE_URL,
   SUPPORT_EMAIL,
@@ -79,9 +82,12 @@ export default function FounderPage() {
             principles.
           </p>
           <div className="founder-links-row" aria-label="Verified founder profiles">
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn ↗</a>
             <a href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer">GitHub @jaymehta-ai ↗</a>
+            <a href={DEVPOST_URL} target="_blank" rel="noreferrer">Devpost ↗</a>
             <a href={ORCID_URL} target="_blank" rel="noreferrer">ORCID 0009-0008-0375-0268 ↗</a>
             <a href={ZENODO_PAPER_URL} target="_blank" rel="noreferrer">Zenodo Research ↗</a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram @alwaysonsidequest ↗</a>
             <a href={LABS_SITE_URL} target="_blank" rel="noreferrer">Zymore Labs ↗</a>
             <a href={RESEARCH_SITE_URL} target="_blank" rel="noreferrer">Zymore Research ↗</a>
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

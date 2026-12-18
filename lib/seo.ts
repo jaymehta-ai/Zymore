@@ -3,6 +3,9 @@ export const LABS_SITE_URL = "https://labs.zymore.tech";
 export const RESEARCH_SITE_URL = "https://research.zymore.tech";
 export const FOUNDER_URL = `${ZYMORE_SITE_URL}/founder`;
 export const GITHUB_PROFILE_URL = "https://github.com/jaymehta-ai";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/jay-a-mehta/";
+export const DEVPOST_URL = "https://devpost.com/jaymehta-ai";
+export const INSTAGRAM_URL = "https://www.instagram.com/alwaysonsidequest/";
 export const ORCID_URL = "https://orcid.org/0009-0008-0375-0268";
 export const ZENODO_PAPER_DOI = "10.5281/zenodo.24000466";
 export const ZENODO_PAPER_URL = `https://doi.org/${ZENODO_PAPER_DOI}`;
@@ -105,7 +108,7 @@ export function buildOrganizationSchema() {
         url: RESEARCH_SITE_URL,
       },
     ],
-    sameAs: [ZYMORE_SITE_URL, LABS_SITE_URL, RESEARCH_SITE_URL, GITHUB_PROFILE_URL],
+    sameAs: [ZYMORE_SITE_URL, LABS_SITE_URL, RESEARCH_SITE_URL, GITHUB_PROFILE_URL, LINKEDIN_URL, DEVPOST_URL],
   };
 }
 
@@ -165,6 +168,9 @@ export function buildFounderPersonSchema() {
     sameAs: [
       FOUNDER_URL,
       GITHUB_PROFILE_URL,
+      LINKEDIN_URL,
+      DEVPOST_URL,
+      INSTAGRAM_URL,
       ORCID_URL,
       ZENODO_PAPER_URL,
       `${LABS_SITE_URL}/about`,
