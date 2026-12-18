@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -44,7 +45,26 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="about-founder reveal delay-2">
+        <section className="about-story reveal delay-1" id="zymore-labs">
+          <div className="about-labs-meta">
+            <p className="meta">Open Source &amp; R&amp;D</p>
+            <div className="about-labs-badge" aria-hidden="true">
+              <Image src="/zymore-labs-logo.svg" alt="" width={40} height={40} />
+              <span>L</span>
+            </div>
+          </div>
+          <div>
+            <h2>What is Zymore Labs?</h2>
+            <p>
+              <strong>Zymore Labs</strong> (<a href="https://labs.zymore.tech" target="_blank" rel="noreferrer">labs.zymore.tech</a>) is Zymore&apos;s open-source engineering and experimental systems laboratory. It is where we build foundational AI tooling in public—turning security, desktop automation, and small-model research into freely available software with transparent documentation and honest limits.
+            </p>
+            <p>
+              Flagship community releases under Zymore Labs include <strong>Veil</strong> (a capture-excluded Windows voice and vision desktop AI copilot), <strong>BoundaryWard</strong> (a runtime Information Flow Control firewall for tool-using AI agents), <strong>ZYMORE ZT-1</strong> (an 80M-parameter transformer trained from scratch to run in under 500 MB VRAM), and <strong>Zymor Health</strong> (an interoperable FHIR R4 clinical vault workbench).
+            </p>
+          </div>
+        </section>
+
+        <section className="about-founder about-founder--recessed reveal delay-2">
           <div>
             <p className="meta">Founder &amp; Principal Engineer</p>
             <h2>Jay Abhay Mehta</h2>
@@ -57,7 +77,7 @@ export default function AboutPage() {
             </Link>
           </div>
           <div className="about-founder-mark" aria-hidden="true">
-            <span>JM</span>
+            <Image src="/zymore-mark.png" alt="" width={72} height={54} />
           </div>
         </section>
       </main>

@@ -25,6 +25,11 @@ export const blogCategories: BlogCategory[] = [
     label: "Effects Of AI On Human Body",
     description: "Research and practical considerations on human impact.",
   },
+  {
+    slug: "open-source",
+    label: "Open Source",
+    description: "Open-source models, Windows copilots, and engineering releases from Zymore Labs.",
+  },
 ];
 
 export function getCategoryBySlug(slug: string) {

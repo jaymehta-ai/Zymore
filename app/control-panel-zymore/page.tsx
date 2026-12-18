@@ -375,6 +375,9 @@ export default function AdminPage() {
                 <button type="button" onClick={startNewPost}>
                   + New article
                 </button>
+                <a className="admin-live-link" href="https://labs.zymore.tech/admin" target="_blank" rel="noreferrer">
+                  Labs Products Admin ↗
+                </a>
                 {selectedSlug ? (
                   <Link className="admin-live-link" href={`/blog/${selectedSlug}`} target="_blank" rel="noreferrer">
                     View live ↗

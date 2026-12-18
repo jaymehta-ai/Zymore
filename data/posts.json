@@ -1,22 +1,107 @@
 [
   {
+    "slug": "veil-open-source-windows-ai-copilot",
+    "title": "Veil: Engineering An Open-Source, Meeting-Stealth Voice & Vision Copilot For Windows",
+    "excerpt": "How Zymore Labs built a capture-excluded, two-way voice and UI-Automation desktop assistant running CUDA/CPU Whisper and fluent neural speech natively on Windows.",
+    "readTime": "8 min read",
+    "published": "2026-12-18",
+    "team": "Zymore Labs",
+    "author": "By Jay Abhay Mehta | Founder & Principal Engineer, Zymore",
+    "category": "open-source",
+    "topics": ["Veil", "Open Source", "Windows AI", "Voice & Vision"],
+    "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
+    "coverAlt": "Desktop automation and acoustic intelligence architecture",
+    "relatedSlugs": [
+      "zymore-zt1-80m-language-model",
+      "ai-saas-automation-in-weeks",
+      "ai-safety-automation-guardrails"
+    ],
+    "blocks": [
+      {
+        "id": "v1",
+        "type": "paragraph",
+        "text": "## Why build Veil natively for Windows\nMost desktop AI overlays break down on Windows for two reasons: cloud-only speech loops add noticeable lag, and overlay windows leak onto Discord, Google Meet, or OBS screen shares.",
+        "fontSize": 21
+      },
+      {
+        "id": "v2",
+        "type": "paragraph",
+        "text": "Veil was engineered in Python 3.12 + PySide6 + Win32 to act cleanly on Windows. Every overlay surface—the floating Dynamic Island pill, Set-of-Mark element badges, settings dialog, activity dashboard, and approval prompts—applies Windows WDA_EXCLUDEFROMCAPTURE so streams never record it.",
+        "fontSize": 20
+      },
+      {
+        "id": "v3",
+        "type": "paragraph",
+        "text": "## Low-latency voice, vision, and safety gates\nSpeech recognition combines Silero VAD with faster-whisper running locally on CUDA (float16) or CPU (int8), paired with Microsoft Edge Neural and Kokoro text-to-speech supporting sub-200ms voice barge-in.",
+        "fontSize": 20
+      },
+      {
+        "id": "v4",
+        "type": "paragraph",
+        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, and a 33-test automated verification suite. Explore Veil at https://labs.zymore.tech/experiments/veil and https://github.com/jaymehta-ai/veil-zymore.",
+        "fontSize": 20
+      }
+    ]
+  },
+  {
+    "slug": "zymore-zt1-80m-language-model",
+    "title": "ZYMORE ZT-1: Training An Open-Source 80M Language Model Under 500 MB VRAM",
+    "excerpt": "Architectural breakdown of our 79.97M parameter PyTorch transformer featuring RoPE, SwiGLU, RMSNorm, and Chain-of-Thought math alignment on a single laptop GPU.",
+    "readTime": "9 min read",
+    "published": "2026-12-16",
+    "team": "Zymore Labs",
+    "author": "By Jay Abhay Mehta | Founder & Principal Engineer, Zymore",
+    "category": "open-source",
+    "topics": ["ZYMORE ZT-1", "Open Source", "PyTorch", "Small Language Models"],
+    "coverImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+    "coverAlt": "Compact transformer computation architecture",
+    "relatedSlugs": [
+      "veil-open-source-windows-ai-copilot",
+      "ai-saas-automation-in-weeks"
+    ],
+    "blocks": [
+      {
+        "id": "z1",
+        "type": "paragraph",
+        "text": "## Compact local intelligence from first principles\nZYMORE ZT-1 is our open-source 79,969,920-parameter (~80M) decoder-only language model written from scratch in PyTorch and engineered to run locally in under 500 MB of VRAM.",
+        "fontSize": 21
+      },
+      {
+        "id": "z2",
+        "type": "paragraph",
+        "text": "## Core transformer design\n- 12 transformer blocks, 640 hidden dimension, and 10 attention heads (64-dim per head)\n- SwiGLU feed-forward blocks (1,728 intermediate dimension) and RMSNorm (epsilon 1e-5)\n- Rotary Position Embeddings (RoPE), 512-token context, and a 32,000-token byte-level BPE tokenizer with tied weights",
+        "fontSize": 20
+      },
+      {
+        "id": "z3",
+        "type": "paragraph",
+        "text": "## Single-GPU training and Chain-of-Thought alignment\nTrained from random initialization on a single NVIDIA GeForce RTX 3050 (6 GB VRAM) across 80 million TinyStories tokens in 84 minutes at 15,000–18,000 tokens per second, ZT-1 reached a validation loss of 0.9359 (~2.55 perplexity). Supervised fine-tuning aligned User/Assistant turns in 350 steps, and Chain-of-Thought alignment lifted exact-match accuracy on multi-step math word problems from 14% to 91%.",
+        "fontSize": 20
+      },
+      {
+        "id": "z4",
+        "type": "paragraph",
+        "text": "Clone, train, or download ZYMORE ZT-1 from https://github.com/jaymehta-ai/ZYMORE-ZT1 or view the Labs project page at https://labs.zymore.tech/experiments/zymore-zt1.",
+        "fontSize": 20
+      }
+    ]
+  },
+  {
     "slug": "ai-saas-automation-in-weeks",
     "title": "Shipping Production AI SaaS Automation In Weeks, Not Months",
     "excerpt": "How focused architecture, deterministic guardrails, and rapid sprint execution turn manual business bottlenecks into live SaaS workflows.",
     "readTime": "7 min read",
     "published": "2026-10-28",
     "team": "AI SaaS Engineering",
+    "author": "By Jay Abhay Mehta | Founder & Principal Engineer, Zymore",
     "category": "ai-safety",
-    "topics": [
-      "AI SaaS",
-      "Workflow automation",
-      "Rapid delivery"
-    ],
+    "topics": ["AI SaaS", "Workflow automation", "Rapid delivery"],
     "coverImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Engineered circuit architecture",
     "relatedSlugs": [
-      "ai-safety-automation-guardrails",
-      "effects-of-ai-on-human-body-fatigue"
+      "veil-open-source-windows-ai-copilot",
+      "zymore-zt1-80m-language-model",
+      "ai-safety-automation-guardrails"
     ],
     "blocks": [
       {
@@ -48,14 +133,11 @@
     "published": "2026-10-23",
     "team": "AI Safety",
     "category": "ai-safety",
-    "topics": [
-      "AI safety",
-      "Governance",
-      "Reliability"
-    ],
+    "topics": ["AI safety", "Governance", "Reliability"],
     "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Security lock and digital network",
     "relatedSlugs": [
+      "veil-open-source-windows-ai-copilot",
       "cybersecurity-workflow-blueprint",
       "ai-saas-automation-in-weeks"
     ],
@@ -95,11 +177,7 @@
     "published": "2026-10-12",
     "team": "Security Engineering",
     "category": "cybersecurity",
-    "topics": [
-      "Cybersecurity",
-      "Automation",
-      "Incident response"
-    ],
+    "topics": ["Cybersecurity", "Automation", "Incident response"],
     "coverImage": "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Blue server lights",
     "relatedSlugs": [
@@ -136,15 +214,10 @@
     "published": "2026-09-10",
     "team": "Applied Research",
     "category": "ai-human-body-effects",
-    "topics": [
-      "Human factors",
-      "AI impact",
-      "Work design"
-    ],
+    "topics": ["Human factors", "AI impact", "Work design"],
     "coverImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Human silhouette with digital lines",
     "relatedSlugs": [
-      "ai-saas-automation-in-weeks",
       "cybersecurity-workflow-blueprint"
     ],
     "blocks": [

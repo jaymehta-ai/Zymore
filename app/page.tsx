@@ -1,3 +1,4 @@
+import Image from "next/image";
 import FeaturedArticles from "@/components/featured-articles";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -46,33 +47,55 @@ export default async function HomePage() {
               <span className="work-card-index">01 / AI SaaS Studio</span>
               <span className="work-card-mark" aria-hidden="true">Z</span>
               <span className="work-card-title">Rapid Business Automation</span>
-              <span className="work-card-description">Custom AI SaaS applications, LLM agents, and workflow orchestration engineered to reach production in weeks.</span>
+              <span className="work-card-description">Shipping production automation in weeks, not months—custom AI SaaS apps, LLM agents, and reliable workflow orchestration.</span>
               <span className="work-card-link">Explore technical capabilities <span aria-hidden="true">→</span></span>
             </Link>
             <a className="work-card work-card-labs" href="https://labs.zymore.tech" target="_blank" rel="noreferrer">
-              <span className="work-card-index">02 / Open Source</span>
+              <span className="work-card-top">
+                <span className="work-card-index">02 / Open Source</span>
+                <Image className="work-card-logo" src="/zymore-labs-logo.svg" alt="Zymore Labs logo" width={36} height={36} />
+              </span>
               <span className="work-card-mark" aria-hidden="true">L</span>
               <span className="work-card-title">Zymore Labs</span>
-              <span className="work-card-description">Open-source community contributions including Veil, BoundaryWard, and Zymor Health, built in the open.</span>
+              <span className="work-card-description">Open-source community contributions including Veil, BoundaryWard, ZYMORE ZT-1, and Zymor Health, built in the open.</span>
               <span className="work-card-link">Visit labs.zymore.tech <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </section>
 
-        <section className="about-founder reveal delay-1" aria-labelledby="home-founder-title">
+        <section className="about-founder about-founder--recessed reveal delay-1" aria-labelledby="home-founder-title">
           <div>
             <p className="meta">Founder &amp; Principal Engineer · Jay Abhay Mehta</p>
             <h2 id="home-founder-title">Led directly by the builder behind every system.</h2>
             <p>
-              Jay Mehta founded Zymore to replace bloated, slow-moving software engagements with sharp engineering,
-              direct accountability, and fast-delivering AI SaaS products built for real operational leverage.
+              Shipping production automation in weeks, not months. Jay Mehta founded Zymore to replace bloated,
+              slow-moving software engagements with sharp architecture, direct engineering accountability, and
+              fast-delivering AI SaaS products built for operational leverage.
             </p>
             <Link className="about-founder-link" href="/founder">
               Read Jay Mehta&apos;s founder story <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
           <div className="about-founder-mark" aria-hidden="true">
-            <span>JM</span>
+            <Image src="/zymore-mark.png" alt="" width={72} height={54} />
+          </div>
+        </section>
+
+        <section className="client-track-record reveal delay-1" aria-labelledby="client-proof-title">
+          <p className="eyebrow">Production Track Record · Focused Execution</p>
+          <h2 id="client-proof-title">Delivered for 2–4 clients — engineered to ship fast and hold up under real operations.</h2>
+          <div className="client-track-grid">
+            <p>
+              Across two to four direct client engagements, Zymore has turned multi-step manual bottlenecks into
+              dependable AI SaaS products and automated operational workflows. Every build begins by stripping
+              away brittle spreadsheets and hand-offs, then shipping an end-to-end production release in weeks
+              rather than multi-quarter agency timelines.
+            </p>
+            <p>
+              Each system pairs clear user dashboards, guarded LLM orchestration, structured JSON extraction, and
+              automated error fallbacks with deterministic human approval thresholds—so founders and operators get
+              measurable leverage without sacrificing control or reliability.
+            </p>
           </div>
         </section>
 
