@@ -38,7 +38,7 @@
       {
         "id": "v4",
         "type": "paragraph",
-        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, and a 36-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.1.0.exe via https://github.com/jaymehta-ai/veil-zymore.",
+        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, and a 36-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.1.0.exe via https://github.com/jaymehta-ai/zymore-veil.",
         "fontSize": 20
       }
     ]
