@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { uploadPresigned } from "@vercel/blob/client";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -70,13 +72,16 @@ function createDraft(): BlogPost {
 }
 
 export default function AdminPage() {
+  const router = useRouter();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [draft, setDraft] = useState<BlogPost>(createDraft());
   const [topicsInput, setTopicsInput] = useState("");
   const [selectedSlug, setSelectedSlug] = useState("");
+  const [postFilter, setPostFilter] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const paragraphEditors = useRef<Record<string, HTMLTextAreaElement | null>>({});
 
   useEffect(() => {
@@ -102,6 +107,26 @@ export default function AdminPage() {
     [posts, draft.slug],
   );
 
+  const filteredPosts = useMemo(() => {
+    const query = postFilter.trim().toLowerCase();
+    if (!query) return posts;
+    return posts.filter((post) =>
+      `${post.title} ${post.slug} ${post.category}`.toLowerCase().includes(query),
+    );
+  }, [posts, postFilter]);
+
+  const startNewPost = () => {
+    setSelectedSlug("");
+    setDraft(createDraft());
+    setTopicsInput("");
+    setStatus("Started a new article draft.");
+  };
+
+  const signOut = async () => {
+    await fetch("/api/admin-session", { method: "DELETE" }).catch(() => null);
+    router.push("/admin-access");
+  };
+
   const loadPost = (slug: string) => {
     const existing = posts.find((post) => post.slug === slug);
     if (!existing) {
@@ -114,8 +139,12 @@ export default function AdminPage() {
   };
 
   const savePost = async () => {
+    const slug = slugify(draft.slug || draft.title);
     const payload: BlogPost = {
       ...draft,
+      slug,
+      title: draft.title.trim(),
+      excerpt: draft.excerpt.trim(),
       coverAspectRatio: draft.coverAspectRatio ?? "16:9",
       topics: topicsInput
         .split(",")
@@ -123,6 +152,18 @@ export default function AdminPage() {
         .filter(Boolean),
     };
 
+    if (!payload.title) {
+      setStatus("Enter an article title.");
+      return;
+    }
+    if (!payload.slug) {
+      setStatus("Enter a valid URL slug.");
+      return;
+    }
+    if (!payload.excerpt) {
+      setStatus("Enter a short excerpt.");
+      return;
+    }
     if (!payload.coverImage.trim()) {
       setStatus("Add a cover image by uploading one or entering an HTTPS image URL.");
       return;
@@ -133,26 +174,33 @@ export default function AdminPage() {
       return;
     }
 
-    const response = await fetch("/api/control-panel-zymore/posts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+    setSaving(true);
+    setStatus("Saving article...");
+    try {
+      const response = await fetch("/api/control-panel-zymore/posts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
-    if (!response.ok) {
-      const result = (await response.json().catch(() => null)) as { message?: string } | null;
-      setStatus(result?.message ?? "Save failed. Verify required fields and access.");
-      return;
-    }
+      if (!response.ok) {
+        const result = (await response.json().catch(() => null)) as { message?: string } | null;
+        setStatus(result?.message ?? "Save failed. Verify required fields and access.");
+        return;
+      }
 
-    setStatus("Article saved successfully.");
-    setSelectedSlug(payload.slug);
-    const fresh = await fetch("/api/control-panel-zymore/posts", { cache: "no-store" });
-    if (fresh.ok) {
-      const data = (await fresh.json()) as AdminResponse;
-      setPosts(data.posts);
+      setDraft(payload);
+      setStatus("Article saved successfully.");
+      setSelectedSlug(payload.slug);
+      const fresh = await fetch("/api/control-panel-zymore/posts", { cache: "no-store" });
+      if (fresh.ok) {
+        const data = (await fresh.json()) as AdminResponse;
+        setPosts(data.posts);
+      }
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -315,34 +363,68 @@ export default function AdminPage() {
         <SiteHeader active="blog" />
         <main>
           <section className="panel reveal compact-head">
-            <p className="eyebrow">Admin</p>
-            <h1>Zymore hidden article manager</h1>
-            <p className="lead">
-              Create or edit category-based blog posts with cover images, inline images, and custom paragraph font sizes.
-            </p>
+            <div className="admin-toolbar">
+              <div>
+                <p className="eyebrow">Admin Control Panel</p>
+                <h1>Zymore article &amp; content manager</h1>
+                <p className="lead">
+                  Create, edit, filter, or delete blog articles with cover images, inline media, and structured typography.
+                </p>
+              </div>
+              <div className="admin-toolbar-actions">
+                <button type="button" onClick={startNewPost}>
+                  + New article
+                </button>
+                {selectedSlug ? (
+                  <Link className="admin-live-link" href={`/blog/${selectedSlug}`} target="_blank" rel="noreferrer">
+                    View live ↗
+                  </Link>
+                ) : null}
+                <button type="button" onClick={() => void signOut()}>
+                  Sign out
+                </button>
+              </div>
+            </div>
           </section>
 
           <section className="panel reveal delay-1">
             <div className="admin-grid">
               <div className="admin-form">
-                <label>Load existing post</label>
-                <select
-                  value={selectedSlug}
-                  onChange={(event) => {
-                    const slug = event.target.value;
-                    setSelectedSlug(slug);
-                    if (slug) {
-                      loadPost(slug);
-                    }
-                  }}
-                >
-                  <option value="">Create new post</option>
-                  {posts.map((post) => (
-                    <option key={post.slug} value={post.slug}>
-                      {post.title}
-                    </option>
-                  ))}
-                </select>
+                <div className="admin-row">
+                  <div>
+                    <label htmlFor="admin-post-filter">Filter articles ({filteredPosts.length}/{posts.length})</label>
+                    <input
+                      id="admin-post-filter"
+                      type="search"
+                      value={postFilter}
+                      onChange={(event) => setPostFilter(event.target.value)}
+                      placeholder="Filter by title or slug"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="admin-post-select">Load existing post</label>
+                    <select
+                      id="admin-post-select"
+                      value={selectedSlug}
+                      onChange={(event) => {
+                        const slug = event.target.value;
+                        setSelectedSlug(slug);
+                        if (slug) {
+                          loadPost(slug);
+                        } else {
+                          startNewPost();
+                        }
+                      }}
+                    >
+                      <option value="">Create new post</option>
+                      {filteredPosts.map((post) => (
+                        <option key={post.slug} value={post.slug}>
+                          {post.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
 
                 <label>Title</label>
                 <input
@@ -522,8 +604,8 @@ export default function AdminPage() {
                   <button type="button" onClick={() => setDraft({ ...draft, blocks: [...draft.blocks, createImageBlock()] })}>
                     Add image block
                   </button>
-                  <button type="button" className="primary" onClick={savePost}>
-                    Save article
+                  <button type="button" className="primary" disabled={saving} onClick={savePost}>
+                    {saving ? "Saving..." : "Save article"}
                   </button>
                   {selectedSlug ? (
                     <button type="button" className="danger" onClick={() => void deleteSelectedPost()}>

@@ -1,5 +1,46 @@
 [
   {
+    "slug": "ai-saas-automation-in-weeks",
+    "title": "Shipping Production AI SaaS Automation In Weeks, Not Months",
+    "excerpt": "How focused architecture, deterministic guardrails, and rapid sprint execution turn manual business bottlenecks into live SaaS workflows.",
+    "readTime": "7 min read",
+    "published": "2026-10-28",
+    "team": "AI SaaS Engineering",
+    "category": "ai-safety",
+    "topics": [
+      "AI SaaS",
+      "Workflow automation",
+      "Rapid delivery"
+    ],
+    "coverImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+    "coverAlt": "Engineered circuit architecture",
+    "relatedSlugs": [
+      "ai-safety-automation-guardrails",
+      "effects-of-ai-on-human-body-fatigue"
+    ],
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "paragraph",
+        "text": "Most automation initiatives stall not because the models are weak, but because teams spend months over-scoping bespoke platforms before shipping a single live workflow.",
+        "fontSize": 21
+      },
+      {
+        "id": "b2",
+        "type": "paragraph",
+        "text": "At Zymore, we isolate the highest-leverage manual bottleneck first, pair structured LLM orchestration with deterministic validation, and ship working AI SaaS releases in weeks.",
+        "fontSize": 20
+      },
+      {
+        "id": "b3",
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=1400&q=80",
+        "alt": "Systems monitoring and SaaS orchestration dashboard",
+        "caption": "Tight iteration loops keep teams shipping with measurable operational clarity."
+      }
+    ]
+  },
+  {
     "slug": "ai-safety-automation-guardrails",
     "title": "How AI Safety Guardrails Improve B2B Workflow Reliability",
     "excerpt": "A framework to make automation deterministic, auditable, and safer at scale.",
@@ -7,12 +48,16 @@
     "published": "2026-10-23",
     "team": "AI Safety",
     "category": "ai-safety",
-    "topics": ["AI safety", "Governance", "Reliability"],
+    "topics": [
+      "AI safety",
+      "Governance",
+      "Reliability"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Security lock and digital network",
     "relatedSlugs": [
       "cybersecurity-workflow-blueprint",
-      "healthcare-automation-compliance"
+      "ai-saas-automation-in-weeks"
     ],
     "blocks": [
       {
@@ -50,7 +95,11 @@
     "published": "2026-10-12",
     "team": "Security Engineering",
     "category": "cybersecurity",
-    "topics": ["Cybersecurity", "Automation", "Incident response"],
+    "topics": [
+      "Cybersecurity",
+      "Automation",
+      "Incident response"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Blue server lights",
     "relatedSlugs": [
@@ -80,43 +129,6 @@
     ]
   },
   {
-    "slug": "healthcare-automation-compliance",
-    "title": "AI In Healthcare Operations: Compliance-First Automation",
-    "excerpt": "How healthcare teams can automate responsibly while protecting patient-sensitive workflows.",
-    "readTime": "8 min read",
-    "published": "2026-09-28",
-    "team": "Healthcare Systems",
-    "category": "ai-healthcare",
-    "topics": ["Healthcare AI", "Compliance", "Workflow design"],
-    "coverImage": "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1600&q=80",
-    "coverAlt": "Medical workspace",
-    "relatedSlugs": [
-      "ai-safety-automation-guardrails",
-      "effects-of-ai-on-human-body-fatigue"
-    ],
-    "blocks": [
-      {
-        "id": "b1",
-        "type": "paragraph",
-        "text": "Healthcare automation must align with strict privacy expectations while improving the speed and quality of care operations.",
-        "fontSize": 21
-      },
-      {
-        "id": "b2",
-        "type": "paragraph",
-        "text": "We design queue management, data handoff, and review loops with policy checkpoints that support clinical accountability.",
-        "fontSize": 20
-      },
-      {
-        "id": "b3",
-        "type": "image",
-        "src": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1400&q=80",
-        "alt": "Doctor with digital tablet",
-        "caption": "Compliance should be embedded directly inside workflow design."
-      }
-    ]
-  },
-  {
     "slug": "effects-of-ai-on-human-body-fatigue",
     "title": "Effects Of AI On Human Body: Cognitive Load And Fatigue",
     "excerpt": "A practical look at how high-frequency AI interaction changes work intensity and attention cycles.",
@@ -124,11 +136,15 @@
     "published": "2026-09-10",
     "team": "Applied Research",
     "category": "ai-human-body-effects",
-    "topics": ["Human factors", "AI impact", "Work design"],
+    "topics": [
+      "Human factors",
+      "AI impact",
+      "Work design"
+    ],
     "coverImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
     "coverAlt": "Human silhouette with digital lines",
     "relatedSlugs": [
-      "healthcare-automation-compliance",
+      "ai-saas-automation-in-weeks",
       "cybersecurity-workflow-blueprint"
     ],
     "blocks": [

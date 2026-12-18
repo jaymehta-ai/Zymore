@@ -762,6 +762,41 @@ h1 {
   font-size: 0.92rem;
 }
 
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-toolbar-actions button,
+.admin-live-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 0.86rem/1 var(--font-manrope), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-toolbar-actions button:hover,
+.admin-live-link:hover {
+  background: #f0ede7;
+}
+
 .admin-block-head {
   display: flex;
   justify-content: space-between;
@@ -1532,19 +1567,7 @@ main { padding-top: 28px; }
   .nav-left { justify-content: flex-start; width: 100%; overflow-x: auto; }
   .nav-left a { flex: 0 0 auto; padding-inline: 9px; font-size: .78rem; }
 }
-.hospital-case { margin-top: 78px; padding: clamp(22px, 4vw, 46px); color: #f5f2eb; background: #201f1b; }
-.hospital-case-heading { max-width: 860px; }
-.hospital-case-heading .eyebrow { color: #bdb6a9; }
-.hospital-case-heading h2, .model-recommendation h2 { max-width: 800px; margin: 14px 0 0; font-size: clamp(2rem, 4.2vw, 3.7rem); line-height: 1.04; letter-spacing: -.06em; font-weight: 500; }
-.hospital-case-heading > p:not(.eyebrow) { max-width: 760px; margin: 18px 0 0; color: #d0cbc1; font-size: 1rem; line-height: 1.8; }
-.hospital-case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-.hospital-case-metrics > div { display: grid; gap: 6px; padding: 17px 0 0; border-top: 1px solid rgba(245,242,235,.25); }
-.hospital-case-metrics strong { font-family: var(--font-urbanist), sans-serif; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1; font-weight: 500; letter-spacing: -.045em; }
-.hospital-case-metrics span { color: #c7c1b5; font-size: .82rem; }
-.hospital-case-note { margin: 18px 0 0; color: #aaa497; font-size: .76rem; line-height: 1.6; }
-.hospital-case-link { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: min(100%, 520px); margin-top: 27px; padding: 15px 0; border-top: 1px solid rgba(245,242,235,.25); color: #f5f2eb; text-decoration: none; font-size: .9rem; }
-.hospital-case-link > span:last-child { color: #9ee7da; transition: transform .2s ease; }
-.hospital-case-link:hover > span:last-child { transform: translate(3px, -3px); }
+.model-recommendation h2 { max-width: 800px; margin: 14px 0 0; font-size: clamp(2rem, 4.2vw, 3.7rem); line-height: 1.04; letter-spacing: -.06em; font-weight: 500; }
 .model-recommendation { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr); gap: 48px; margin-top: 72px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .model-recommendation h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); }
 .model-recommendation-copy p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.8; }
@@ -1554,8 +1577,5 @@ main { padding-top: 28px; }
 .model-resource-links a { text-decoration: none; border-bottom: 1px solid var(--line); font-size: .82rem; }
 .model-resource-links a:hover { border-color: var(--ink); }
 @media (max-width: 760px) {
-  .hospital-case { margin-top: 56px; }
-  .hospital-case-metrics { grid-template-columns: 1fr; gap: 18px; }
-  .hospital-case-metrics > div { grid-template-columns: 110px 1fr; align-items: baseline; }
   .model-recommendation { grid-template-columns: 1fr; gap: 22px; margin-top: 52px; }
 }

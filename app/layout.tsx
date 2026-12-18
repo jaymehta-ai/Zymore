@@ -18,11 +18,18 @@ const urbanist = Urbanist({
 export const metadata: Metadata = {
   metadataBase: new URL("https://zymore.tech"),
   title: {
-    default: "Zymore Research | Independent AI Safety & Governance",
+    default: "Zymore | Fast-Delivering AI SaaS & Business Automation",
     template: "%s | Zymore",
   },
   description:
-    "Independent technical research in AI governance, applied safety, AI welfare, and secure LLM infrastructure.",
+    "AI-based SaaS and business automation company founded by Jay Abhay Mehta, building and shipping production automation platforms in weeks rather than months.",
+  openGraph: {
+    type: "website",
+    siteName: "Zymore",
+    title: "Zymore | Fast-Delivering AI SaaS & Business Automation",
+    description:
+      "Custom AI SaaS products and end-to-end business automation engineered and shipped in weeks rather than months.",
+  },
   alternates: {
     canonical: "/",
   },

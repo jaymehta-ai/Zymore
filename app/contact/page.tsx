@@ -4,7 +4,7 @@ import SiteHeader from "@/components/site-header";
 
 export const metadata = {
   title: "Talk with Our Team",
-  description: "Tell Zymore about your team, workflow, or automation challenge.",
+  description: "Tell Zymore about the SaaS product or business workflow you want automated in weeks.",
 };
 
 export default function ContactPage() {
@@ -14,10 +14,10 @@ export default function ContactPage() {
       <main className="contact-page">
         <section className="contact-intro reveal">
           <p className="eyebrow">Start a conversation</p>
-          <h1>Tell us what you&apos;re working on.</h1>
+          <h1>Tell us what you want to automate.</h1>
           <p className="lead">
-            Share a little about your team and the workflow you want to improve. We&apos;ll follow up by email to
-            learn more.
+            Share the manual workflows or AI SaaS product goals on your roadmap. Founder Jay Mehta and our engineering
+            team will follow up directly with a focused plan to ship in weeks.
           </p>
           <div className="contact-direct">
             <span className="meta">Prefer email?</span>

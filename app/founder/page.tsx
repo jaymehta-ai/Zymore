@@ -3,8 +3,8 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 
 export const metadata = {
-  title: "Jay Mehta, Founder",
-  description: "Meet Jay Mehta, founder of Zymore, and learn what led him to build the studio.",
+  title: "Jay Abhay Mehta — Founder",
+  description: "Meet Jay Abhay Mehta, founder and principal engineer of Zymore, leading fast-delivering AI SaaS and open-source AI engineering.",
 };
 
 export default function FounderPage() {
@@ -13,43 +13,45 @@ export default function FounderPage() {
       <SiteHeader active="about" />
       <main className="about-page founder-page">
         <section className="about-hero reveal">
-          <p className="eyebrow">Founder, Zymore</p>
-          <h1>Jay Mehta</h1>
+          <p className="eyebrow">Founder &amp; Principal Engineer · Zymore</p>
+          <h1>Jay Abhay Mehta</h1>
           <p className="lead">
-            An AI automation and workflow developer building a studio around careful execution and useful outcomes.
+            Architecting fast-delivering AI SaaS platforms, end-to-end business automation, and open-source AI tooling
+            from first principles.
           </p>
         </section>
 
         <section className="about-story reveal delay-1">
-          <p className="meta">The beginning</p>
+          <p className="meta">Founder story</p>
           <div>
-            <h2>A first-hand view of the gap between promise and delivery.</h2>
+            <h2>Closing the gap between slow promises and shipping software.</h2>
             <p>
-              Jay graduated with a Bachelor of Computer Applications in 2025 and began his career as an AI
-              automation and workflow developer. His nine-month internship brought him close to the details of
-              building and delivering automation for clients.
+              Jay graduated with a Bachelor of Computer Applications in 2025 and started his career building applied AI
+              automation and full-stack workflow systems. During a nine-month internship, he saw first-hand how often
+              enterprise software engagements stalled behind layers of overhead without giving clients decisive speed
+              or technical craftsmanship.
             </p>
             <p>
-              He saw how projects could fall short of their potential when they lacked technical depth or careful
-              execution. Clients were investing in solutions that could have served them better, and Jay knew he
-              had more to contribute. Rather than accept that as the standard, he decided to build something of
-              his own.
+              He founded Zymore with a sharper standard: stay close to the architecture, build with deep technical
+              rigor, and deliver production AI SaaS systems that automate core business operations in weeks rather
+              than dragging through multi-quarter cycles.
             </p>
             <p>
-              That decision became Zymore: a studio focused on understanding the work first, building with care,
-              and delivering automation that makes a meaningful difference to the people who rely on it.
+              Beyond client SaaS engineering, Jay authors independent research on AI safety and human cognition
+              (including published work on Zenodo) and directs Zymore Labs&apos; open-source community contributions—spanning
+              Veil, BoundaryWard, and Zymor Health.
             </p>
           </div>
         </section>
 
         <section className="founder-values reveal delay-2">
           <div>
-            <p className="meta">Building Zymore</p>
-            <h2>Small team. Close to the work.</h2>
+            <p className="meta">Operating philosophy</p>
+            <h2>Direct leadership. High-velocity execution.</h2>
           </div>
           <p>
-            Jay leads a focused five-person team. Staying compact helps the team work closely, keep communication
-            direct, and give each project the attention it deserves.
+            Working directly with Jay and Zymore&apos;s compact engineering team means clear architectural decisions,
+            transparent milestones, and resilient AI software built cleanly from day one.
           </p>
         </section>
 

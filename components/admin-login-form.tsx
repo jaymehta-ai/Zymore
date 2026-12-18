@@ -31,6 +31,7 @@ export default function AdminLoginForm() {
       }
 
       router.push("/control-panel-zymore");
+      router.refresh();
     } catch {
       setStatus("Could not sign in. Please try again.");
       setSubmitting(false);

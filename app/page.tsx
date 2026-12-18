@@ -17,57 +17,76 @@ export default async function HomePage() {
         <section className="home-hero research-hero reveal">
           <div className="hero-orbit" aria-hidden="true"><span /><span /><span /></div>
           <div className="hero-center">
-            <p className="eyebrow">Independent research · Applied safety</p>
-            <h1>Zymore Research: Independent Technical AI Governance &amp; Applied Safety.</h1>
+            <p className="eyebrow">AI SaaS · Business Automation · Built in Weeks</p>
+            <h1>AI SaaS &amp; business automation shipped in weeks, not months.</h1>
             <p className="lead">
-              Deploying secure LLM infrastructure, conducting empirical AI welfare research, and
-              architecting multi-agent governance frameworks.
+              Founded by Jay Abhay Mehta, Zymore builds custom AI-powered SaaS products, agentic workflows,
+              and resilient automation software tailored around how your business operates.
             </p>
             <div className="hero-cta center">
-              <a className="btn btn-primary" href="#our-work">
-                Check out our work <span aria-hidden="true">↓</span>
-              </a>
-              <Link className="btn btn-ghost" href="/publications">Explore publications <span aria-hidden="true">→</span></Link>
+              <Link className="btn btn-primary" href="/contact">
+                Launch in weeks <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="btn btn-ghost" href="/founder">
+                Meet Founder Jay Mehta <span aria-hidden="true">→</span>
+              </Link>
             </div>
-            <p className="hero-note">Research for safer, more accountable AI systems</p>
+            <p className="hero-note">High-velocity AI SaaS · Workflow automation · Open-source engineering</p>
           </div>
         </section>
 
         <section className="work-section reveal delay-1" id="our-work" aria-labelledby="work-title">
           <div className="work-heading">
-            <p className="eyebrow">Research and experimentation</p>
-            <h2 id="work-title">Check out our work</h2>
-            <p>Explore the research and experimental projects developed across Zymore.</p>
+            <p className="eyebrow">Execution &amp; Ecosystem</p>
+            <h2 id="work-title">From manual bottlenecks to production AI SaaS.</h2>
+            <p>Zymore combines rapid commercial SaaS engineering with open-source tooling and independent technical research.</p>
           </div>
           <div className="work-grid">
-            <a className="work-card work-card-research" href="https://research.zymore.tech" target="_blank" rel="noreferrer">
-              <span className="work-card-index">01 / Research</span>
-              <span className="work-card-mark" aria-hidden="true">R</span>
-              <span className="work-card-title">Zymore Research</span>
-              <span className="work-card-description">Research papers and writing on AI safety, governance, and emerging technology.</span>
-              <span className="work-card-link">Visit research.zymore.tech <span aria-hidden="true">↗</span></span>
-            </a>
+            <Link className="work-card work-card-research" href="/technical-capabilities">
+              <span className="work-card-index">01 / AI SaaS Studio</span>
+              <span className="work-card-mark" aria-hidden="true">Z</span>
+              <span className="work-card-title">Rapid Business Automation</span>
+              <span className="work-card-description">Custom AI SaaS applications, LLM agents, and workflow orchestration engineered to reach production in weeks.</span>
+              <span className="work-card-link">Explore technical capabilities <span aria-hidden="true">→</span></span>
+            </Link>
             <a className="work-card work-card-labs" href="https://labs.zymore.tech" target="_blank" rel="noreferrer">
-              <span className="work-card-index">02 / Experiments</span>
+              <span className="work-card-index">02 / Open Source</span>
               <span className="work-card-mark" aria-hidden="true">L</span>
               <span className="work-card-title">Zymore Labs</span>
-              <span className="work-card-description">Experimental projects in AI safety, red teaming, and applied systems.</span>
+              <span className="work-card-description">Open-source community contributions including Veil, BoundaryWard, and Zymor Health, built in the open.</span>
               <span className="work-card-link">Visit labs.zymore.tech <span aria-hidden="true">↗</span></span>
             </a>
+          </div>
+        </section>
+
+        <section className="about-founder reveal delay-1" aria-labelledby="home-founder-title">
+          <div>
+            <p className="meta">Founder &amp; Principal Engineer · Jay Abhay Mehta</p>
+            <h2 id="home-founder-title">Led directly by the builder behind every system.</h2>
+            <p>
+              Jay Mehta founded Zymore to replace bloated, slow-moving software engagements with sharp engineering,
+              direct accountability, and fast-delivering AI SaaS products built for real operational leverage.
+            </p>
+            <Link className="about-founder-link" href="/founder">
+              Read Jay Mehta&apos;s founder story <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <div className="about-founder-mark" aria-hidden="true">
+            <span>JM</span>
           </div>
         </section>
 
         <FeaturedArticles articles={articles} />
 
         <section className="home-resources reveal delay-2" aria-label="Explore more from Zymore">
-          <Link className="home-resource-link" href="/publications">
-            <span><span className="meta">Research archive</span><strong>Publications</strong></span>
-            <span aria-hidden="true">→</span>
-          </Link>
           <Link className="home-resource-link" href="/technical-capabilities">
-            <span><span className="meta">Methods and infrastructure</span><strong>Technical capabilities</strong></span>
+            <span><span className="meta">SaaS architecture &amp; stack</span><strong>Technical capabilities</strong></span>
             <span aria-hidden="true">→</span>
           </Link>
+          <a className="home-resource-link" href="https://research.zymore.tech" target="_blank" rel="noreferrer">
+            <span><span className="meta">Applied safety &amp; governance</span><strong>Zymore Research</strong></span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </section>
       </main>
       <SiteFooter />
