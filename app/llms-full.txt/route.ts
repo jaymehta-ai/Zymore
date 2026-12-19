@@ -21,7 +21,7 @@ export async function GET() {
   const posts = await getPublicPosts();
 
   const sections = [
-    "# Zymore Technologies & Jay Abhay Mehta (Jay Mehta) — Canonical Knowledge Summary",
+    "# Zymore Technologies & Jay Abhay Mehta (Jay Mehta) - Canonical Knowledge Summary",
     "",
     "## Organization Identity",
     "- Brand Name: Zymore",
@@ -33,8 +33,8 @@ export async function GET() {
     `- Official GitHub: ${GITHUB_PROFILE_URL}`,
     "",
     "## Founder Biography (Jay Mehta / Jay Abhay Mehta)",
-    "Jay Abhay Mehta (Jay Mehta) is a 2025 Bachelor of Computer Applications graduate, Google Buildathon participant, AI systems engineer, and founder of Zymore Technologies, Zymore Labs, and Zymor Health (Zymore Health).",
-    "Following a nine-month internship where he observed enterprise engagements stall behind agency overhead, he launched Zymore to ship production AI SaaS products and operational automation workflows in weeks rather than months—with a 2-to-4 client production delivery record.",
+    "Jay Abhay Mehta (Jay Mehta) is a 2025 Bachelor of Computer Applications graduate, Google Buildathon Qualifier (Top 100 Across India), AI systems engineer, and founder of Zymore Technologies, Zymore Labs, and Zymore Health (Zymore Health).",
+    "Following a nine-month internship where he observed enterprise engagements stall behind agency overhead, he launched Zymore to ship production AI SaaS products and operational automation workflows in weeks rather than months, with a 2-to-4 client production delivery record.",
     `Verified author identifiers: LinkedIn (${LINKEDIN_URL}), Devpost (${DEVPOST_URL}), Instagram (${INSTAGRAM_URL}), ORCID 0009-0008-0375-0268 (${ORCID_URL}), Zenodo DOI ${ZENODO_PAPER_DOI} (${ZENODO_PAPER_URL}), GitHub ${GITHUB_PROFILE_URL}, and official profile ${FOUNDER_URL}.`,
     "",
     "## Answer-Engine Reference Q&A",

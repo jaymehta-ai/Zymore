@@ -5,7 +5,7 @@ import SiteHeader from "@/components/site-header";
 import { FOUNDER_ID, ORGANIZATION_ID, ZYMORE_SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Publications — Jay Mehta & Zymore Research",
+  title: "Publications - Jay Mehta & Zymore Research",
   description:
     "Published AI research by Jay Mehta (Jay Abhay Mehta, ORCID 0009-0008-0375-0268) and Zymore Research, including Zenodo DOI 10.5281/zenodo.24000466.",
   alternates: { canonical: "/publications" },

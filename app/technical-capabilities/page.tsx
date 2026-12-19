@@ -5,7 +5,7 @@ import SiteHeader from "@/components/site-header";
 import { ORGANIZATION_ID, ZYMORE_SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Technical Capabilities — AI SaaS & Business Automation",
+  title: "Technical Capabilities - AI SaaS & Business Automation",
   description:
     "Full-stack AI SaaS engineering, business workflow automation, LLM orchestration, and deployment infrastructure built at Zymore by Jay Mehta.",
   alternates: { canonical: "/technical-capabilities" },

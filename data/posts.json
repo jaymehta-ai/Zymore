@@ -31,7 +31,7 @@
       {
         "id": "v2",
         "type": "paragraph",
-        "text": "Veil was engineered in Python 3.12 + PySide6 + Win32 to act cleanly on Windows. Every overlay surface—the floating Dynamic Island pill, Set-of-Mark element badges, settings dialog, activity dashboard, and approval prompts—applies Windows WDA_EXCLUDEFROMCAPTURE so streams never record it.",
+        "text": "Veil was engineered in Python 3.12 + PySide6 + Win32 to act cleanly on Windows. Every overlay surface, the floating Dynamic Island pill, Set-of-Mark element badges, settings dialog, activity dashboard, and approval prompts, applies Windows WDA_EXCLUDEFROMCAPTURE so streams never record it.",
         "fontSize": 20
       },
       {

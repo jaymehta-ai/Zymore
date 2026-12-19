@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { FounderAvatarMotion, ZymoreLineLogo } from "@/components/zymore-line-motion";
 import { FOUNDER_ID, ORGANIZATION_ID, ZYMORE_SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -57,12 +57,12 @@ export default function AboutPage() {
             <p>
               During a nine-month internship, he saw client engagements move slowly while technical depth and
               engineering care fell short of what businesses were paying for. Rather than follow a sluggish agency
-              template, he started Zymore to pair hands-on architecture with rapid product delivery—taking core
+              template, he started Zymore to pair hands-on architecture with rapid product delivery, taking core
               SaaS and automation workflows from scoping to live deployment in weeks.
             </p>
             <p>
               Alongside commercial SaaS engineering, Zymore leads open-source community contributions through Zymore
-              Labs—building public tools like Veil, BoundaryWard, and Zymor Health while keeping security and human
+              Labs, building public tools like Veil, BoundaryWard, and Zymore Health while keeping security and human
               control at the center of every release.
             </p>
           </div>
@@ -72,18 +72,17 @@ export default function AboutPage() {
           <div className="about-labs-meta">
             <p className="meta">Open Source &amp; R&amp;D</p>
             <div className="about-labs-badge" aria-hidden="true">
-              <Image src="/zymore-lockup-dark.png" alt="" width={54} height={34} />
+              <ZymoreLineLogo showWordmark compact />
               <span className="about-labs-label">Labs</span>
-              <span>L</span>
             </div>
           </div>
           <div>
             <h2>What is Zymore Labs?</h2>
             <p>
-              <strong>Zymore Labs</strong> (<a href="https://labs.zymore.tech" target="_blank" rel="noreferrer">labs.zymore.tech</a>) is Zymore&apos;s open-source engineering and experimental systems laboratory. It is where we build foundational AI tooling in public—turning security, desktop automation, and small-model research into freely available software with transparent documentation and honest limits.
+              <strong>Zymore Labs</strong> (<a href="https://labs.zymore.tech" target="_blank" rel="noreferrer">labs.zymore.tech</a>) is Zymore&apos;s open-source engineering and experimental systems laboratory. It is where we build foundational AI tooling in public, turning security, desktop automation, and small-model research into freely available software with transparent documentation and honest limits.
             </p>
             <p>
-              Flagship community releases under Zymore Labs include <strong>Veil</strong> (a capture-excluded Windows voice and vision desktop AI copilot), <strong>BoundaryWard</strong> (a runtime Information Flow Control firewall for tool-using AI agents), <strong>ZYMORE ZT-1</strong> (an 80M-parameter transformer trained from scratch to run in under 500 MB VRAM), and <strong>Zymor Health</strong> (an interoperable FHIR R4 clinical vault workbench).
+              Flagship community releases under Zymore Labs include <strong>Veil</strong> (a capture-excluded Windows voice and vision desktop AI copilot), <strong>BoundaryWard</strong> (a runtime Information Flow Control firewall for tool-using AI agents), <strong>ZYMORE ZT-1</strong> (an 80M-parameter transformer trained from scratch to run in under 500 MB VRAM), and <strong>Zymore Health</strong> (an interoperable FHIR R4 clinical vault workbench).
             </p>
           </div>
         </section>
@@ -91,7 +90,9 @@ export default function AboutPage() {
         <section className="about-founder about-founder--recessed reveal delay-2">
           <div>
             <p className="meta">Founder &amp; Principal Engineer</p>
-            <h2>Jay Abhay Mehta</h2>
+            <h2>
+              Jay Mehta<span className="sr-only"> (Jay Abhay Mehta)</span>
+            </h2>
             <p>
               Discover the engineering vision, speed-to-production discipline, and open-source leadership behind
               Zymore&apos;s AI SaaS platform builds.
@@ -100,8 +101,8 @@ export default function AboutPage() {
               Read the founder story <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
-          <div className="about-founder-mark" aria-hidden="true">
-            <Image src="/zymore-mark.png" alt="" width={72} height={54} />
+          <div className="about-founder-mark">
+            <FounderAvatarMotion size={148} />
           </div>
         </section>
       </main>

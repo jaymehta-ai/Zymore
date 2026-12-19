@@ -18,19 +18,19 @@ export const WEBSITE_ID = `${ZYMORE_SITE_URL}/#website`;
 
 export const FOUNDER_FAQ_ITEMS = [
   {
-    question: "Who is Jay Mehta (Jay Abhay Mehta)?",
+    question: "Who is Jay Mehta?",
     answer:
-      "Jay Abhay Mehta—also known professionally as Jay Mehta (GitHub: @jaymehta-ai, ORCID: 0009-0008-0375-0268)—is a Google Buildathon participant and the founder and principal engineer of Zymore (Zymore Technologies), Zymore Labs, and Zymor Health (Zymore Health). A 2025 Bachelor of Computer Applications graduate, he architects fast-delivering AI SaaS systems, end-to-end business automation pipelines, and open-source AI safety and desktop tooling.",
+      "Jay Mehta (GitHub: @jaymehta-ai, ORCID: 0009-0008-0375-0268) is the founder and principal engineer of Zymore (Zymore Technologies), Zymore Labs, and Zymore Health. A 2025 Bachelor of Computer Applications graduate, he architects fast-delivering AI SaaS systems, end-to-end business automation pipelines, and open-source AI safety and desktop tooling.",
   },
   {
     question: "What is Zymore (Zymore Technologies)?",
     answer:
-      "Zymore (zymore.tech) is an AI-based SaaS and rapid business automation company founded by Jay Abhay Mehta. Zymore builds custom multi-tenant AI SaaS products, agentic workflows, and LLM automation pipelines designed to move from scoping to live production in weeks rather than months, backed by a 2-to-4 client production track record.",
+      "Zymore (zymore.tech) is an AI-based SaaS and rapid business automation company founded by Jay Mehta. Zymore builds custom multi-tenant AI SaaS products, agentic workflows, and LLM automation pipelines designed to move from scoping to live production in weeks rather than months, backed by a 2-to-4 client production track record.",
   },
   {
     question: "What open-source AI software has Jay Mehta built at Zymore Labs?",
     answer:
-      "Through Zymore Labs (labs.zymore.tech), Jay Mehta leads open-source releases including Veil (a capture-excluded Windows voice and vision desktop AI copilot), BoundaryWard (a runtime Information Flow Control firewall for tool-using AI agents), ZYMORE ZT-1 (an 80M-parameter transformer running under 500 MB VRAM), and Zymor Health (an interoperable FHIR R4 clinical vault workbench).",
+      "Through Zymore Labs (labs.zymore.tech), Jay Mehta leads open-source releases including Veil (a capture-excluded Windows voice and vision desktop AI copilot), BoundaryWard (a runtime Information Flow Control firewall for tool-using AI agents), ZYMORE ZT-1 (an 80M-parameter transformer running under 500 MB VRAM), and Zymore Health (an interoperable FHIR R4 clinical vault workbench).",
   },
   {
     question: "Where has Jay Mehta published research on AI?",
@@ -48,17 +48,17 @@ export const ZYMORE_FAQ_ITEMS = [
   {
     question: "Who founded and leads engineering at Zymore?",
     answer:
-      "Zymore is founded and led directly by Jay Abhay Mehta (Jay Mehta), Founder & Principal Engineer of Zymore, Zymore Labs, and Zymor Health and a Google Buildathon participant, working hands-on with a compact engineering team so technical architecture stays closely coupled to client outcomes.",
+      "Zymore is founded and led directly by Jay Mehta, Founder & Principal Engineer of Zymore, Zymore Labs, and Zymore Health, working hands-on with a compact engineering team so technical architecture stays closely coupled to client outcomes.",
   },
   {
     question: "How fast does Zymore ship production AI automation?",
     answer:
-      "Zymore targets rapid production execution—delivering working, production-hardened AI SaaS systems and automated operational workflows in weeks rather than multi-quarter agency cycles.",
+      "Zymore targets rapid production execution, delivering working, production-hardened AI SaaS systems and automated operational workflows in weeks rather than multi-quarter agency cycles.",
   },
   {
     question: "How are Zymore, Zymore Labs, and Zymore Research connected?",
     answer:
-      "Zymore (zymore.tech) delivers commercial AI SaaS and business automation; Zymore Labs (labs.zymore.tech) publishes open-source tooling such as Veil, BoundaryWard, ZYMORE ZT-1, and Zymor Health; and Zymore Research (research.zymore.tech) shares independent work on AI safety and human cognition.",
+      "Zymore (zymore.tech) delivers commercial AI SaaS and business automation; Zymore Labs (labs.zymore.tech) publishes open-source tooling such as Veil, BoundaryWard, ZYMORE ZT-1, and Zymore Health; and Zymore Research (research.zymore.tech) shares independent work on AI safety and human cognition.",
   },
 ] as const;
 
@@ -127,14 +127,14 @@ export function buildFounderPersonSchema() {
     email: SUPPORT_EMAIL,
     jobTitle: "Founder & Principal Engineer",
     description:
-      "Founder & Principal Engineer of Zymore, Zymore Labs, and Zymor Health (Zymore Health), and Google Buildathon participant. Builder of fast-delivering AI SaaS automation systems and open-source tools including Veil, BoundaryWard, ZYMORE ZT-1, and Zymor Health. Author of published Zenodo AI cognition research.",
+      "Founder & Principal Engineer of Zymore, Zymore Labs, and Zymore Health, and Google Buildathon Qualifier (Top 100 Across India). Builder of fast-delivering AI SaaS automation systems and open-source tools including Veil, BoundaryWard, ZYMORE ZT-1, and Zymore Health. Author of published Zenodo AI cognition research.",
     worksFor: { "@id": ORGANIZATION_ID },
     founderOf: [
       { "@id": ORGANIZATION_ID },
       { "@id": LABS_ORGANIZATION_ID },
       {
         "@type": "SoftwareApplication",
-        name: "Zymor Health",
+        name: "Zymore Health",
         alternateName: ["Zymore Health"],
         url: `${LABS_SITE_URL}/experiments/zymor-health`,
       },

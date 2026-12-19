@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ZymoreLineLogo } from "@/components/zymore-line-motion";
 
 type SiteHeaderProps = {
   active: "home" | "about" | "publications" | "capabilities" | "blog" | "none";
@@ -27,8 +27,7 @@ export default function SiteHeader({ active }: SiteHeaderProps) {
       </nav>
 
       <Link className="brand" href="/" aria-label="Zymore home">
-        <Image src="/zymore-mark.png" alt="" width={38} height={28} priority />
-        <span>ZYMORE</span>
+        <ZymoreLineLogo showWordmark />
       </Link>
 
       <div className="nav-right">

@@ -25,7 +25,7 @@ const urbanist = Urbanist({
 export const metadata: Metadata = {
   metadataBase: new URL(ZYMORE_SITE_URL),
   title: {
-    default: "Zymore | Fast-Delivering AI SaaS & Business Automation — Jay Mehta",
+    default: "Zymore | Fast-Delivering AI SaaS & Business Automation - Jay Mehta",
     template: "%s | Zymore",
   },
   description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "Jay Mehta",
     "Jay Abhay Mehta",
     "Google Buildathon Jay Mehta",
-    "Zymor Health",
+    "Zymore Health",
     "Zymore Health",
     "AI SaaS",
     "AI SaaS engineering",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Zymore",
-    title: "Zymore | Fast-Delivering AI SaaS & Business Automation — Jay Mehta",
+    title: "Zymore | Fast-Delivering AI SaaS & Business Automation - Jay Mehta",
     description:
       "Custom AI SaaS products and end-to-end business automation founded by Jay Abhay Mehta (Jay Mehta), engineered and shipped in weeks.",
     images: [
@@ -76,13 +76,13 @@ export const metadata: Metadata = {
         url: "/og-zymore.png",
         width: 1200,
         height: 630,
-        alt: "Zymore — AI SaaS & Rapid Business Automation founded by Jay Abhay Mehta",
+        alt: "Zymore - AI SaaS & Rapid Business Automation founded by Jay Abhay Mehta",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zymore | AI SaaS & Rapid Business Automation — Jay Mehta",
+    title: "Zymore | AI SaaS & Rapid Business Automation - Jay Mehta",
     description:
       "Founded by Jay Abhay Mehta (Jay Mehta), Zymore builds custom AI SaaS and production business automation in weeks.",
     images: ["/og-zymore.png"],

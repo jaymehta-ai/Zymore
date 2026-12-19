@@ -4,6 +4,7 @@ import FeaturedArticles from "@/components/featured-articles";
 import JsonLd from "@/components/json-ld";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { FounderAvatarMotion, ZymoreHeroOrbit, ZymoreLineLogo } from "@/components/zymore-line-motion";
 import { getPublicPosts } from "@/lib/posts";
 import {
   FOUNDER_ID,
@@ -15,7 +16,7 @@ import {
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Zymore | Fast-Delivering AI SaaS & Business Automation — Jay Mehta",
+  title: "Zymore | Fast-Delivering AI SaaS & Business Automation - Jay Mehta",
   description:
     "Zymore (Zymore Technologies), founded by Jay Abhay Mehta (Jay Mehta), builds custom AI SaaS products, agentic workflows, and business automation shipped in weeks.",
   alternates: { canonical: "/" },
@@ -37,7 +38,7 @@ export default async function HomePage() {
               "@type": "WebPage",
               "@id": `${ZYMORE_SITE_URL}/#webpage`,
               url: ZYMORE_SITE_URL,
-              name: "Zymore | AI SaaS & Rapid Business Automation — Founded by Jay Abhay Mehta",
+              name: "Zymore | AI SaaS & Rapid Business Automation - Founded by Jay Abhay Mehta",
               about: { "@id": ORGANIZATION_ID },
               author: { "@id": FOUNDER_ID },
             },
@@ -48,12 +49,15 @@ export default async function HomePage() {
       <SiteHeader active="home" />
       <main>
         <section className="home-hero research-hero reveal">
-          <div className="hero-orbit" aria-hidden="true"><span /><span /><span /></div>
+          <ZymoreHeroOrbit />
           <div className="hero-center">
             <p className="eyebrow">AI SaaS · Business Automation · Built in Weeks</p>
-            <h1>AI SaaS &amp; business automation shipped in weeks, not months.</h1>
+            <h1>
+              <span className="hero-line">AI SaaS &amp; business automation</span>
+              <span className="hero-line">shipped in weeks, not months.</span>
+            </h1>
             <p className="lead">
-              Founded by Jay Abhay Mehta, Zymore builds custom AI-powered SaaS products, agentic workflows,
+              Founded by Jay Mehta, Zymore builds custom AI-powered SaaS products, agentic workflows,
               and resilient automation software tailored around how your business operates.
             </p>
             <div className="hero-cta center">
@@ -79,20 +83,26 @@ export default async function HomePage() {
               <span className="work-card-index">01 / AI SaaS Studio</span>
               <span className="work-card-mark" aria-hidden="true">Z</span>
               <span className="work-card-title">Rapid Business Automation</span>
-              <span className="work-card-description">Shipping production automation in weeks, not months—custom AI SaaS apps, LLM agents, and reliable workflow orchestration.</span>
+              <span className="work-card-description">Shipping production automation in weeks, not months, custom AI SaaS apps, guarded LLM agents, and end-to-end workflow orchestration.</span>
+              <span className="work-card-pills">
+                <span>AI SaaS (Next.js · Python)</span>
+                <span>Guarded LLM Agents &amp; n8n</span>
+                <span>Local Inference &amp; LoRA</span>
+                <span>OCR · Docker · CI/CD</span>
+              </span>
               <span className="work-card-link">Explore technical capabilities <span aria-hidden="true">→</span></span>
             </Link>
             <a className="work-card work-card-labs" href="https://labs.zymore.tech" target="_blank" rel="noreferrer">
               <span className="work-card-top">
                 <span className="work-card-index">02 / Open Source</span>
                 <span className="work-card-labs-brand">
-                  <Image className="work-card-lockup" src="/zymore-lockup-dark.png" alt="Zymore" width={48} height={30} />
+                  <ZymoreLineLogo showWordmark compact />
                   <span>Labs</span>
                 </span>
               </span>
               <span className="work-card-mark" aria-hidden="true">L</span>
               <span className="work-card-title">Zymore Labs</span>
-              <span className="work-card-description">Open-source community contributions including Veil, BoundaryWard, ZYMORE ZT-1, and Zymor Health, built in the open.</span>
+              <span className="work-card-description">Open-source community contributions including Veil, BoundaryWard, ZYMORE ZT-1, and Zymore Health, built in the open.</span>
               <span className="work-card-link">Visit labs.zymore.tech <span aria-hidden="true">↗</span></span>
             </a>
           </div>
@@ -100,7 +110,7 @@ export default async function HomePage() {
 
         <section className="about-founder about-founder--recessed reveal delay-1" aria-labelledby="home-founder-title">
           <div>
-            <p className="meta">Founder &amp; Principal Engineer · Jay Abhay Mehta</p>
+            <p className="meta">Founder &amp; Principal Engineer · Jay Mehta</p>
             <h2 id="home-founder-title">Led directly by the builder behind every system.</h2>
             <p>
               Shipping production automation in weeks, not months. Jay Mehta founded Zymore to replace bloated,
@@ -111,14 +121,14 @@ export default async function HomePage() {
               Read Jay Mehta&apos;s founder story <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
-          <div className="about-founder-mark" aria-hidden="true">
-            <Image src="/zymore-mark.png" alt="" width={72} height={54} />
+          <div className="about-founder-mark">
+            <FounderAvatarMotion size={148} />
           </div>
         </section>
 
         <section className="client-track-record reveal delay-1" aria-labelledby="client-proof-title">
           <p className="eyebrow">Production Track Record · Focused Execution</p>
-          <h2 id="client-proof-title">Delivered for 2–4 clients — engineered to ship fast and hold up under real operations.</h2>
+          <h2 id="client-proof-title">Delivered for 2–4 clients - engineered to ship fast and hold up under real operations.</h2>
           <div className="client-track-grid">
             <p>
               Across two to four direct client engagements, Zymore has turned multi-step manual bottlenecks into
@@ -128,7 +138,7 @@ export default async function HomePage() {
             </p>
             <p>
               Each system pairs clear user dashboards, guarded LLM orchestration, structured JSON extraction, and
-              automated error fallbacks with deterministic human approval thresholds—so founders and operators get
+              automated error fallbacks with deterministic human approval thresholds, so founders and operators get
               measurable leverage without sacrificing control or reliability.
             </p>
           </div>

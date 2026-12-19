@@ -8,7 +8,7 @@ import { getPublicPosts } from "@/lib/posts";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Engineering Articles & Writing — Zymore & Jay Mehta",
+  title: "Engineering Articles & Writing - Zymore & Jay Mehta",
   description:
     "Technical essays, engineering breakdowns, and open-source architecture notes by Jay Abhay Mehta (Jay Mehta) and the Zymore Labs team.",
   alternates: { canonical: "/blog" },
