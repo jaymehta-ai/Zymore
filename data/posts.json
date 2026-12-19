@@ -43,7 +43,7 @@
       {
         "id": "v4",
         "type": "paragraph",
-        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, Continuous Conversation Mode with a 5-minute idle countdown, and a 43-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.2.1.exe via https://github.com/jaymehta-ai/zymore-veil.",
+        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, Continuous Conversation Mode with a 5-minute idle countdown, a smart no-screenshot chat fast filter, OpenCode/Claude/Codex/Antigravity CLI connectors, and a 51-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.2.2.exe via https://github.com/jaymehta-ai/zymore-veil.",
         "fontSize": 20
       }
     ]
