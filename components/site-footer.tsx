@@ -31,6 +31,7 @@ export default function SiteFooter() {
           <Link href="/blog">Articles</Link>
           <a href="https://research.zymore.tech" target="_blank" rel="noreferrer">Research</a>
           <a href="https://labs.zymore.tech" target="_blank" rel="noreferrer">Labs</a>
+          <Link href="/terms">Terms</Link>
           <Link href="/admin-access">Admin</Link>
         </nav>
       </div>
