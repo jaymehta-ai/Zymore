@@ -43,7 +43,7 @@
       {
         "id": "v4",
         "type": "paragraph",
-        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, WASAPI loopback Meet Copilot assistance, Continuous Conversation Mode with a 5-minute idle countdown, a smart no-screenshot chat fast filter, OpenCode/Claude/Codex/Antigravity CLI connectors, and a 56-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.2.4.exe (or the 13.6 MB VeilPatch-0.2.4.zip) via https://github.com/jaymehta-ai/zymore-veil.",
+        "text": "Desktop inspection runs in-process over Windows IUIAutomation COM and mss screen capture with DPI-aware SendInput, backed by explicit Turbo, Auto, and Request Review safety modes, Hybrid / Streaming / Offline execution modes, WASAPI loopback Meet Copilot assistance, silent background wake listening with the Zymore Buddy companion and Zymore Capsule bar, CallVeil two-way web calling and mobile approval sync, 1-click CLI setup with universal GitHub/MCP plugins, OpenCode/Claude/Codex/Antigravity CLI connectors, and a 75-test automated verification suite. Explore the Veil overview and technical specification at https://labs.zymore.tech/experiments/veil and https://labs.zymore.tech/experiments/veil/spec, or download VeilSetup-0.2.7.exe (or VeilPatch-0.2.7.zip) via https://github.com/jaymehta-ai/zymore-veil.",
         "fontSize": 20
       }
     ]
